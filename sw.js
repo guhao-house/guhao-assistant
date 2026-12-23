@@ -1,5 +1,5 @@
 // 固豪助手 App：只存外殼（頁面和圖示），客戶資料一律不存在手機
-const V = 'gh-app-1', SHELL = ['./', 'manifest.json', 'icon-192.png', 'icon-180.png'];
+const V = 'gh-app-2', SHELL = ['./', 'manifest.json', 'icon-192.png', 'icon-180.png'];
 const API = 'https://script.google.com/macros/s/AKfycbwM0uge3Lla5j55zlI-HeeCGC7DKRu6CPO7jLcU7Maonno5lEahBE9ayooHBPnsH4v6hg/exec';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('gh-app-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
@@ -7,7 +7,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   const home = e.request.mode === 'navigate' && (u.pathname.endsWith('/') || u.pathname.endsWith('/index.html'));
   if (home) { // 有網路就用最新版，慢或斷線才用存著的外殼
-    const net = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const k = r.clone(); caches.open(V).then(c => c.put('./', k)); } return r; });
+    const net = fetch(new URL('index.html?u=' + Date.now(), self.registration.scope), { cache: 'no-store' }).then(async r => { if (!r.ok) return r; const b = await r.text(), mk = () => new Response(b, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }); caches.open(V).then(c => c.put('./', mk())); return mk(); });
     e.respondWith(Promise.race([net, new Promise((_, no) => setTimeout(no, 5000))]).catch(() => caches.match('./').then(r => r || net)));
   } else if (/\.(png|json)$/.test(u.pathname)) e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
 });
