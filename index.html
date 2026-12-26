@@ -891,15 +891,16 @@ const ucover=(x,w,h,title,name,wm)=>{const P=ucut(title,name),u=Math.min(w,h*1.3
   const tw=W-lw-5*u;let n=7.4*u;while(M(big,n,'s')>tw&&n>5.2*u)n*=.97;
   if(M(big,n,'s')>tw){if(P.big.length>1){L=P.big;n=7*u;while(L.some(q=>M(q,n,'s')>tw))n*=.97}else{const a=[...big];let k=Math.ceil(a.length/2);const rm=big.search(/(\d|[一二兩三四五六])(\s*[+＋加]\s*(\d|[一二三]))?\s*房/),ri=rm<0?-1:[...big.slice(0,rm)].length;if(ri>a.length*.25&&ri<a.length*.8)k=ri;else while(k<a.length-1&&/[0-9A-Za-z+＋]/.test(a[k])&&/[0-9A-Za-z+＋]/.test(a[k-1]))k++;L=[a.slice(0,k).join(''),a.slice(k).join('')];n=6*u;while(L.some(q=>M(q,n,'s')>tw))n*=.97}}
   let s=3.5*u;while(sub&&M(sub,s,'g',s*.06)>tw&&s>2.3*u)s*=.97;
-  const base=h-5.2*u,top=base-(L.length-1)*n*1.22-n*.88-(sub?s*1.9:0),g=x.createLinearGradient(0,top-11*u,0,h);g.addColorStop(0,'rgba(18,14,9,0)');g.addColorStop(.42,'rgba(18,14,9,.46)');g.addColorStop(.72,'rgba(18,14,9,.72)');g.addColorStop(1,'rgba(18,14,9,.84)');x.fillStyle=g;x.fillRect(0,top-11*u,w,h);
+  const base=h-Math.max(5.2*u,(h-w/1.8)/2+3.4*u),top=base-(L.length-1)*n*1.22-n*.88-(sub?s*1.9:0),g=x.createLinearGradient(0,top-11*u,0,h);g.addColorStop(0,'rgba(18,14,9,0)');g.addColorStop(.42,'rgba(18,14,9,.46)');g.addColorStop(.72,'rgba(18,14,9,.72)');g.addColorStop(1,'rgba(18,14,9,.84)');x.fillStyle=g;x.fillRect(0,top-11*u,w,h);
   x.fillStyle=gold;x.fillRect(pad,top-(sub?0:.2*u),.55*u,base-top+n*.1);const tx=pad+2.4*u;
   if(sub)T(sub,tx,top+s*.92,s,'g','#f6dfa6',s*.06);L.forEach((q,i)=>T(q,tx,base-(L.length-1-i)*n*1.22,n,'s','#fff'));
   x.drawImage(wm,w-pad-lw+1*u,base-lh+.8*u,lw,lh)
 };
 // 封面字型放自己網站，每支手機做出來都一樣；讀不到就用手機的字，不擋上傳
 let uFo;const ufont=()=>uFo||(uFo=Promise.race([new FontFace('GHCover','url(cover-font.woff2)',{weight:'700'}).load().then(f=>{document.fonts.add(f)}),new Promise((a,b)=>setTimeout(b,12000))]).catch(()=>{uFo=null}));
+// 591 會把封面上下裁成寬版，大字和 LOGO 要留在裁切範圍內
 // 標題後面加樣式代號：舊樣式的封面送審時會自動重做
-const uctt=u=>utt(u)+'｜樣式A';
+const uctt=u=>utt(u)+'｜樣式A2';
 const umark=async(c0,kind,title,name)=>{try{await uWm.decode()}catch(e){throw new Error('浮水印讀取失敗，請重新整理')}const c=document.createElement('canvas');c.width=c0.width;c.height=c0.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(c0,0,0);const w=c.width,h=c.height,r=uWm.naturalHeight/uWm.naturalWidth,lw=Math.min(Math.max(w,h)*.21,w*.45),lh=lw*r,st=(a,b)=>{x.globalAlpha=.82;x.drawImage(uWm,a,b,lw,lh);x.globalAlpha=1};
  if(kind==='封面'){await ufont();ucover(x,w,h,title,name||'',uWm)}
  else if(kind==='格局圖')st(...ublank(c,lw,lh));else st((w-lw)/2,h*.83-lh/2);return c};
