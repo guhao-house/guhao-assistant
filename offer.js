@@ -17,7 +17,7 @@ const png=s=>img('data:image/png;base64,'+s);
 const FT='"BiauKai","Kaiti TC","DFKai-SB",KaiTi,"Noto Serif TC","Songti TC",serif',K=1654/595.32,INK='#0b2f8a';
 const lines=(t,n)=>{const c=[...String(t||'').replace(/\s*\n\s*/g,'；')],o=[];while(c.length){let q=c.splice(0,n).join('');if(/^[，。、；：）]/.test(c[0]||''))q+=c.shift();o.push(q)}return o};
 async function page(n,o){
- const f=o.f,m=o.m||{},g=o.sg||{},S=o.seal,c=document.createElement('canvas');c.width=1654;c.height=2339;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1654,2339);x.drawImage(await bg('offer'+n+'.png?v=2'),0,0,1654,2339);x.scale(K,K);
+ const f=o.f,m=o.m||{},g=o.sg||{},S=o.seal,c=document.createElement('canvas');c.width=1654;c.height=2339;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1654,2339);x.drawImage(await bg('offer'+n+'.png?v=3'),0,0,1654,2339);x.scale(K,K);
  const T=(X,Y,t,w,a='left',z=9.5,col=INK,b='')=>{t=String(t??'');if(!t)return;x.fillStyle=col;x.textAlign=a;do{x.font=`${b}${z}px ${FT}`;z-=.3}while(w&&x.measureText(t).width>w&&z>4.5);x.fillText(t,X,Y)};
  const C=(X,Y,on,s=8)=>{if(!on)return;x.strokeStyle=INK;x.lineWidth=1.6;x.beginPath();x.moveTo(X+1,Y+s*.5);x.lineTo(X+1+s*.35,Y+s*.9);x.lineTo(X+1+s*.95,Y-s*.05);x.stroke()};
  const B=(X,Y)=>{x.strokeStyle='#111';x.lineWidth=.8;x.strokeRect(X,Y,8,8)},I=async(s,X,Y,w,h)=>{if(!s)return;const i=await png(s),r=Math.min(w/i.width,h/i.height);x.drawImage(i,X+(w-i.width*r)/2,Y+(h-i.height*r)/2,i.width*r,i.height*r)};
@@ -34,7 +34,7 @@ async function page(n,o){
   T(36,759,'十、',0,'left',9.5,'#111');lines(TEN,52).forEach((t,i)=>T(56,759+i*12.4,t,508,'left',9.5,'#111'));B(56,814);C(56,814,o.c4);T(68,822,'同意收到受託人之租屋資訊（可不勾，不影響斡旋）。代查交通罰單，須於第二頁另行簽名同意。',496,'left',9.5,'#111');
  }else{const d=g.b?roc(g.b.at):null,L=g.a?roc(g.a.at):null,hid=o.owner;
   lines(f.sp,52).slice(0,4).forEach((t,i)=>T(40,68+i*22.6,t,518));if(f.sp.trim()){await I(g.a&&g.a.d,175,138,95,26);await I(g.b&&g.b.d,408,138,95,26)}
-  const D=(X,Y,t)=>T(X,Y,t,124,'left',10,'#111'),dp={1:'一',2:'二',3:'三'}[f.dep]||f.dep;D(306,258,`3. 押金（${dp}個月）`);D(306,272.5,'4. 租金（一個月）');D(306,287,'5. 仲介服務費');D(308,381.5,`4. 押金（${dp}個月）`);D(308,396,'5. 租金（一個月）');T(308,410.5,'6. 委託人（授權人）正式授權書',250,'left',10,'#111');D(308,425,'7. 仲介服務費');
+  const D=(X,Y,t)=>T(X,Y,t,124,'left',10,'#111'),dp={1:'一',2:'二',3:'三'}[f.dep]||f.dep;D(306,258,`3. 押金（${dp}個月）`);D(306,272.5,'4. 租金（一個月）');D(306,287,'5. 仲介服務費');D(438,286,`4. 押金（${dp}個月）`);D(438,297.5,'5. 租金（一個月）');D(438,309,'6. 仲介服務費');D(308,381.5,`4. 押金（${dp}個月）`);D(308,396,'5. 租金（一個月）');T(308,410.5,'6. 委託人（授權人）正式授權書',250,'left',10,'#111');D(308,425,'7. 仲介服務費');
   T(309,500,'※出租方確認本收據各條文，並同意定金由受託人代為保管，無誤。',252,'left',8.6,'#111','bold ');
   T(559,777,'*本收據以電子檔為正本, 由受託人保存並傳送雙方各自留存; 出租方留存之檔案, 得遮蔽承租方個人資料.',330,R,7,'#111');T(559,786,'*本收據須有公司、法定代理人及承辦人之簽章, 始生效力, 印章得由受託人以電子方式蓋用.',330,R,7,'#111');
   C(42,473,1);await I(g.b&&g.b.d,78,499,88,22);T(197,518,f.tel,86);T(98,537,f.id,86);T(210,537,hid?'＊＊＊':rt(f.dob),84);T(88,556,hid?'（不提供給屋主）':f.mail,204);T(84,575,hid?'（不提供給屋主）':f.ad,212);
