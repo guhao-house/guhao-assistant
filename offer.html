@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>斡旋單 GOOD HOUSE</title><link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--g:#e8b13a;--ink:#141414;--mut:#5e5a52;--line:#ddd6c8;--bg:#faf8f3;--amber:#fbf1da}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+header{background:var(--ink);border-bottom:4px solid var(--g);padding:14px 16px}header div,main{max-width:560px;margin:auto}header b{color:var(--g);font-size:18px}
+main{padding:16px 16px 56px}h1{font-size:23px;margin:4px 0 12px;line-height:1.3}h2{font-size:18px;margin:0 0 8px}p{margin:0 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}.row span{color:var(--mut);flex:none}.row b{text-align:right;overflow-wrap:anywhere}
+label{display:block;font-weight:700;margin-bottom:12px}.inp{display:block;width:100%;font-size:18px;padding:10px 12px;border:1px solid #b9b09c;border-radius:10px;background:#fff;min-height:50px;margin-top:4px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:12px;font-size:18px;font-weight:800;background:var(--g);margin-top:10px;min-height:52px}.btn.alt{background:#fff;border:1px solid #b9b09c}.btn:disabled{opacity:.6}
+.chips{display:flex;gap:8px;margin:0 0 12px}.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 18px;min-height:46px}.chips .on{background:var(--ink);color:#fff}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400}.ck input{width:26px;height:26px;flex:none;accent-color:var(--ink)}
+.note{background:var(--amber);border-radius:10px;padding:10px 12px;font-size:16px}.mut{color:var(--mut);font-size:15px}.load{text-align:center;color:var(--mut);padding:32px 0}
+#msg{position:fixed;inset:auto 16px 18px;z-index:80;max-width:528px;margin:auto;background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}#msg.on{opacity:1}
+</style></head><body><header><div><b>GOOD HOUSE 固豪不動產外商租賃</b></div></header><main id="app"></main><div id="msg" role="status" aria-live="polite"></div>
+<script src="offer.js?v=1"></script>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbwM0uge3Lla5j55zlI-HeeCGC7DKRu6CPO7jLcU7Maonno5lEahBE9ayooHBPnsH4v6hg/exec';
+const {E,N,rt,pages,pad,doc,parse,stamp}=OFFER,$=i=>document.getElementById(i),t0=location.hash.slice(1);
+let S={p:'',I:null,pg:null,big:false,who:'本人',ag:'',ok:false,st:'',sure:false},busy=false,tm;
+const say=t=>{$('msg').textContent=t;$('msg').className='on';clearTimeout(tm);tm=setTimeout(()=>$('msg').className='',3500)};
+const call=async(action,data)=>{const q={action,data:{t:t0,p:S.p,...data}};let r;if(window.DEMO_CALL)r=await DEMO_CALL(q);else try{r=await(await fetch(API,{method:'POST',body:JSON.stringify(q)})).json()}catch(e){throw{error:'網路不穩，請再試一次'}}if(!r.ok)throw r;return r};
+const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`,tel=()=>{const m=S.I&&S.I.m;return m&&m.atel?`<p>專員：${E(m.an)} <a href="tel:${E(m.atel.replace(/[^\d+]/g,''))}">${E(m.atel)}</a></p>`:''};
+const html=()=>{const I=S.I;
+ if(S.st==='gone')return '<h1>連結已經失效</h1><section class="card"><p style="margin:0">可能是已經回覆過，或是期限過了。請跟您的專員聯絡。</p></section>';
+ if(S.st==='ok')return `<h1>簽好了，謝謝您</h1><section class="card"><p>專員會把雙方簽好的斡旋單傳給您，並跟您約簽租約的時間。</p>${tel()}</section>`;
+ if(S.st==='no')return `<h1>已收到您的回覆</h1><section class="card"><p>我們會請專員再跟您聯絡。</p>${tel()}</section>`;
+ if(!I)return `<h1>有租客想承租您的房子</h1><section class="card"><p>為了保護您的資料，請先輸入您留給固豪的手機號碼末 4 碼。</p><label for="pin">手機末 4 碼<input class="inp" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" value="${E(S.p)}"></label><button class="btn" data-w="open" ${busy?'disabled':''}>${busy?'讀取中…':'打開斡旋單'}</button></section>`;
+ const f=I.f;return `<h1>有租客想承租您的房子</h1>${I.m.try?'<p class="note">這是試用的斡旋單，不會生效。</p>':''}<section class="card">${row('物件',E(f.addr))}${row('租客',E(f.name))}${row('租客出價','每月 '+N(f.rent)+' 元')}${row('租金包含',f.inc.join('、')||'都不含')}${row('押金',f.dep+' 個月')}${row('最短租期',f.term+' 個月')}${row('斡旋金',N(f.amt)+' 元')}${row('簽租約',f.talk?'時間另外約':'最晚 '+rt(f.by))}${row('請在這天前回覆',rt(f.until))}${f.sp.trim()?`<p class="note" style="white-space:pre-wrap">特約條款：${E(f.sp)}</p>`:''}<p class="note" style="margin:10px 0 0">您同意並簽名後，斡旋金就轉為定金。之後如果是您不租，要加倍返還定金，並付相當 1.5 個月租金的服務報酬。</p></section>${doc(S.pg,S.big)}
+<section class="card"><h2>誰來簽？</h2><div class="chips">${['本人','代理人'].map(v=>`<button data-w="who" data-a="${v}" class="${S.who===v?'on':''}" aria-pressed="${S.who===v}">${v==='本人'?'屋主本人':'代理人'}</button>`).join('')}</div>${S.who==='代理人'?`<label for="ag">代理人姓名<input class="inp" id="ag" value="${E(S.ag)}" autocomplete="off"></label><p class="note">代理人簽名要附屋主的授權書，專員會跟您聯絡。</p>`:''}<label class="ck" for="okk"><input type="checkbox" id="okk" ${S.ok?'checked':''}><span>我看過斡旋單，同意租客的條件，並同意用電子簽名、收電子檔</span></label><button class="btn" data-w="sign" ${busy?'disabled':''}>${busy?'送出中…':'同意並簽名'}</button><button class="btn alt" data-w="no" ${busy?'disabled':''}>${S.sure?'再按一次，確定不同意':'不同意這個條件'}</button></section>${tel()}`};
+const draw=top=>{const y=scrollY;$('app').innerHTML=html();scrollTo(0,top?0:y)};
+const fail=e=>{busy=false;if(e.code==='gone')S.st='gone';else say(e.error||e.message||'請再試一次');draw()};
+const D={async open(){if(!/^\d{4}$/.test(S.p))return say('請輸入 4 個數字');busy=true;draw();try{S.I=await call('wPubOpen');busy=false;draw(1);S.pg=await pages({f:S.I.f,m:S.I.m,sg:S.I.sg,c4:S.I.c4,owner:true});draw()}catch(e){fail(e)}},
+big(){S.big=!S.big;draw()},who(b){S.who=b.dataset.a;draw()},
+async sign(){if(S.who==='代理人'&&!S.ag.trim())return say('請填代理人姓名');if(!S.ok)return say('請先勾選同意');const d=await pad(S.who==='本人'?'屋主簽名：'+S.I.m.host:'屋主代理人簽名：'+S.ag,`同意租客條件，斡旋金 ${N(S.I.f.amt)} 元轉為定金`);if(!d)return;busy=true;draw();try{await call('wPubSign',{ok:true,hash:S.I.hash,who:S.who,ag:S.ag,sg:d});busy=false;S.st='ok';draw(1)}catch(e){fail(e)}},
+async no(){if(!S.sure){S.sure=true;return draw()}busy=true;draw();try{await call('wPubSign',{ok:false});busy=false;S.st='no';draw(1)}catch(e){fail(e)}}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b&&!b.disabled)D[b.dataset.w](b)});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='pin')S.p=e.target.value.replace(/\D/g,'');else if(i==='ag')S.ag=e.target.value;else if(i==='okk')S.ok=e.target.checked});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pin')D.open()});
+if(!/^[0-9a-f]{64}$/.test(t0))S.st='gone';draw();
+}
+</script></body></html>
