@@ -140,8 +140,17 @@ const take=r=>{if('woOk'in r)woOk=!!r.woOk;if('tcOk'in r)tcOk=!!r.tcOk;if(r.me)m
 const unread=()=>(notes||[]).filter(x=>!x.rd).length,badge=()=>{const n=unread();$('#bell').hidden=!auth;$('#nb').hidden=!n;$('#nb').textContent=n>99?'99+':n;$('#bell').setAttribute('aria-label',n?`通知，${n} 則未讀`:'通知');if(navigator.setAppBadge&&!me.real)(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})};
 // 開發信、DM：先帶公司存的同事名片，抓不到或太慢就照舊讓業務自己填
 const cardget=async()=>{const n=me.name;try{if((JSON.parse(sessionStorage.gh_card||'{}')).for===n)return}catch(e){}say('帶入你的名片⋯');try{sessionStorage.removeItem('gh_card');const r=await Promise.race([api('mycard',{}),new Promise((_,no)=>setTimeout(()=>no(1),8000))]);sessionStorage.gh_card=JSON.stringify({for:n,...(r.card||{})})}catch(e){}};
+// 自動重連：只有確定不寫資料的動作才會重試，新增動作要先查過後台才能加進來；存檔、簽名、上傳一律只送一次
+const RD=new Set(['boot','mineA','accts','notes','talk','htax','pay','rent','renew','oks','mlist','mone','blds','hos','vds','cls','rps','fees','posts','acct','custs','cust','custLogs','leads','ups','zus','mpic','rpPic','slipPic','cardPic']);
+const send=async(q,signal)=>{const f=await fetch(API_URL,{method:'POST',body:JSON.stringify(q),signal});return f.json()};
+// 久沒回覆就再送一次，前一次也繼續等，誰先回來用誰；最多 3 次，45 秒都沒有就放棄
+const sendR=q=>new Promise((ok,no)=>{const ac=new AbortController(),gap=q.action==='boot'?8000:12000;let n=0,live=0,done=false,T=0,Z=0;
+ const end=(f,v)=>{if(done)return;done=true;clearTimeout(T);clearTimeout(Z);f(v);ac.abort()},
+ go=()=>{if(done||n>=3)return;n++;live++;if(n>1&&q.action==='boot'&&!auth){const m=$('#skm');if(m)m.textContent=`連線不穩，自動重試中（第 ${n} 次）…`}if(n<3)T=setTimeout(go,gap);
+  send(q,ac.signal).then(r=>end(ok,r),()=>{live--;if(done)return;if(n<3){clearTimeout(T);T=setTimeout(go,700)}else if(!live)end(no,new Error('Failed to fetch'))})};
+ Z=setTimeout(()=>end(no,new Error('Failed to fetch')),45000);go()});
 async function api(action,data){const q={action,data,as:S.as,idToken:sess?'':token,sess};let r;
- if(demo)r=demo(q);else{const f=await fetch(API_URL,{method:'POST',body:JSON.stringify(q)});r=await f.json()}
+ if(demo)r=demo(q);else r=await(RD.has(action)?sendR(q):send(q))
  if(!r.ok){if(sess&&/登入已過期|不能使用/.test(r.error)&&!['login','activate'].includes(action)){keep('');auth=false;gate(/過期/.test(r.error)?'登入時間到了，請重新登入':r.error);throw new Error(r.error)}if(!sess&&/登入已過期/.test(r.error)&&window.liff){liff.logout();liff.login({redirectUri:location.href})}throw new Error(r.error)}if(q.as===S.as)take(r);return r}
 // 貼文清單：開 App 和進貼文頁、文案頁時讀；舊版記在手機裡的先搬進後台
 const ptload=async()=>{try{const o=JSON.parse(LS('gh_ads')||'[]');LS('gh_ads','');for(const x of o)if(x.to>=today())await api('postAdd',{pid:x.id,ch:x.ch,to:x.to}).catch(()=>{});await api('posts',{});if(['home','posts'].includes(S.v)){if(!$('#app input:focus'))draw()}else if(S.v==='copy')cgGadr()}catch(e){if(S.v==='posts'&&!PS)say('貼文讀取失敗，請重新整理')}};
