@@ -17,11 +17,12 @@ const png=s=>img('data:image/png;base64,'+s);
 const FT='"BiauKai","Kaiti TC","DFKai-SB",KaiTi,"Noto Serif TC","Songti TC",serif',K=1654/595.32,INK='#0b2f8a';
 const lines=(t,n)=>{const c=[...String(t||'').replace(/\s*\n\s*/g,'；')],o=[];while(c.length){let q=c.splice(0,n).join('');if(/^[，。、；：）]/.test(c[0]||''))q+=c.shift();o.push(q)}return o};
 async function page(n,o){
- const f=o.f,m=o.m||{},g=o.sg||{},S=o.seal,c=document.createElement('canvas');c.width=1654;c.height=2339;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1654,2339);x.drawImage(await bg('offer'+n+'.png?v=3'),0,0,1654,2339);x.scale(K,K);
+ const f=o.f,m=o.m||{},g=o.sg||{},S=o.seal,c=document.createElement('canvas');c.width=1654;c.height=2339;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1654,2339);x.drawImage(await bg('offer'+n+'.png?v=4'),0,0,1654,2339);x.scale(K,K);
  const T=(X,Y,t,w,a='left',z=9.5,col=INK,b='')=>{t=String(t??'');if(!t)return;x.fillStyle=col;x.textAlign=a;do{x.font=`${b}${z}px ${FT}`;z-=.3}while(w&&x.measureText(t).width>w&&z>4.5);x.fillText(t,X,Y)};
  const C=(X,Y,on,s=8)=>{if(!on)return;x.strokeStyle=INK;x.lineWidth=1.6;x.beginPath();x.moveTo(X+1,Y+s*.5);x.lineTo(X+1+s*.35,Y+s*.9);x.lineTo(X+1+s*.95,Y-s*.05);x.stroke()};
  const B=(X,Y)=>{x.strokeStyle='#111';x.lineWidth=.8;x.strokeRect(X,Y,8,8)},I=async(s,X,Y,w,h)=>{if(!s)return;const i=await png(s),r=Math.min(w/i.width,h/i.height);x.drawImage(i,X+(w-i.width*r)/2,Y+(h-i.height*r)/2,i.width*r,i.height*r)};
  const M='center',R='right';
+ if(n===2&&m.id){x.save();x.font='600 7.2px "Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",sans-serif';x.fillStyle='#333';x.textAlign='right';x.fillText(`合約編號：${m.id}　第 2 頁／共 2 頁`,573,12.5);x.restore()}
  if(n===1){const a=parse(f.addr),u=roc(f.until),y=f.talk?['','','']:roc(f.by);
   T(467,54,m.id,100);T(467,79,m.name,100);C(195,73,1,12);C(222,122,1);await I(g.b&&g.b.d,86,108,85,24);T(136,196,m.host,400);
   if(a){[[169,a.city,38],[219,a.dist,36],[269,a.road,36],[334,a.sec,32],[384,a.lane,36],[434,a.al,36],[474,a.no,27],[514,a.fl,26]].forEach(q=>T(q[0],215,q[1],q[2],R));T(538,215,a.sub+a.more,30)}else T(136,215,f.addr,420);
