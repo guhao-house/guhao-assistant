@@ -11,7 +11,7 @@ main,header>div,.bar>div{max-width:640px;margin:auto}main{padding-bottom:16px}
 .in{padding:0 16px}h1{font-size:22px;line-height:1.35;margin:6px 0}h2{font-size:17px;margin:0 0 6px}.pr{font-size:30px;font-weight:800;line-height:1.2}.pr small{font-size:15px;font-weight:600}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}.row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--line)}.row:first-of-type{border:0}.row span{color:var(--mut);flex:none}.row b{text-align:right;overflow-wrap:anywhere}
 .eq{display:flex;flex-wrap:wrap;gap:6px}.eq span{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:15px}.de{white-space:pre-line;margin:0}
-.ag{border:2px solid var(--g)}.ag b{font-size:20px}.ag p{margin:2px 0}.mut{color:var(--mut);font-size:14px}
+.ag{border:2px solid var(--g)}.ag{display:flex;gap:14px;align-items:center}.ag>img{width:92px;height:92px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#eee;border:2px solid var(--g)}.ag b{font-size:20px}.ag p{margin:2px 0}.mut{color:var(--mut);font-size:14px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}.bar>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;font-weight:800;text-decoration:none;background:var(--g);color:var(--ink);font-size:17px}.bar a+a{background:#fff}.bar .one{grid-column:1/-1}
 </style></head><body><header><div><b>GOOD HOUSE</b><small>固豪不動產外商租賃</small></div></header><main id="m"><p class="in">讀取中…</p></main><div id="b"></div>
 <script>
@@ -19,7 +19,7 @@ const WEB='https://goodhouse-rental.com',E=t=>String(t??'').replace(/[&<>"']/g,c
 function show(d,a){const $=i=>document.getElementById(i),ln=/^https?:\/\/(line\.me|lin\.ee|line\.naver\.jp)\//.test(a.line||'');document.title=d.title+'｜固豪不動產外商租賃';
 $('m').innerHTML=`<div class="gal" id="g" tabindex="0" aria-label="房屋照片">${d.pics.map((p,i)=>`<img src="${WEB+E(p)}" alt="照片 ${i+1}" ${i>1?'loading="lazy"':''}>`).join('')}</div><div class="cnt" id="c">1／${d.pics.length}，左右滑看照片</div>
 <div class="in"><h1>${E(d.title)}</h1><div class="pr">${Number(d.price).toLocaleString()} <small>元／月</small></div>
-<section class="card ag"><p class="mut">為您服務的專員</p><b>${E(a.name)}${a.en?' '+E(a.en):''}</b><p>手機 <a href="tel:${tel(a.tel)}">${E(a.tel)}</a></p>${a.lic?`<p class="mut">${/經紀人/.test(a.lic)?'':'不動產經紀營業員 '}${E(a.lic)}</p>`:''}</section>
+<section class="card ag">${/^\/storage\/upload\/broker\/[\w\/.-]+$/.test(a.pic||'')?`<img src="${WEB+E(a.pic)}" alt="${E(a.name)}" onerror="this.remove()">`:''}<div><p class="mut">為您服務的專員</p><b>${E(a.name)}${a.en?' '+E(a.en):''}</b><p>手機 <a href="tel:${tel(a.tel)}">${E(a.tel)}</a></p>${a.lic?`<p class="mut">${/經紀人/.test(a.lic)?'':'不動產經紀營業員 '}${E(a.lic)}</p>`:''}</div></section>
 <section class="card"><h2>物件資料</h2>${d.info.map(x=>`<div class="row"><span>${E(x[0])}</span><b>${E(x[1])}</b></div>`).join('')}</section>
 ${d.eq.length?`<section class="card"><h2>提供設備</h2><div class="eq">${d.eq.map(x=>`<span>${E(x)}</span>`).join('')}</div></section>`:''}
 ${d.desc?`<section class="card"><h2>房子介紹</h2><p class="de">${E(d.desc)}</p></section>`:''}
