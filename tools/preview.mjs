@@ -15,13 +15,14 @@ let d=t(h.slice(h.indexOf('>',x0)+1,h.lastIndexOf('<',x1))).replace(/^特色簡�
 return {title:one(ti[1]).replace(/^固豪\s*👍?\s*/,'').replace(/-?\s*GH\d+$/i,''),gh:(/GH\d+/i.exec(ti[1])||[''])[0],price:pr?one(pr[1]).replace(/[^\d]/g,''):'',pics:pics.slice(0,30),info,eq,desc:d}}
 const E=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const GEN=/^(店面|辦公室?|透天|公寓|套房|雅房|土地|倉庫|工作室|住辦|廠房|別墅|無|-)+$/;
-export const page=(u,k,n,d,img)=>{const g=x=>(d.info.find(y=>y[0]===x)||[])[1]||'',b=g('大樓名稱'),t='為您推薦 '+(b&&!GEN.test(b)?b:d.title.replace(/-?\s*GH[A-Z]*\d+\s*$/i,'')),s=`固豪專屬顧問 ${n}｜`+[`月租 ${Number(d.price).toLocaleString('en-US')} 元`,(/^(\d+ ?房)(?: ?\/ ?(\d+ ?廳))?/.exec(g('格局'))||[]).slice(1).filter(Boolean).join('').replace(/ /g,''),g('地址')].filter(Boolean).join('・');
+export const page=(u,k,n,d,img)=>{const g=x=>(d.info.find(y=>y[0]===x)||[])[1]||'',b=g('大樓名稱'),t='為您推薦 '+(b&&!GEN.test(b)?b:d.title.replace(/-?\s*GH[A-Z]*\d+\s*$/i,'')),s=`固豪專屬顧問 ${ON[n]?ON[n][0]:n}｜`+[`月租 ${Number(d.price).toLocaleString('en-US')} 元`,(/^(\d+ ?房)(?: ?\/ ?(\d+ ?廳))?/.exec(g('格局'))||[]).slice(1).filter(Boolean).join('').replace(/ /g,''),g('地址')].filter(Boolean).join('・');
  return html(t,s,img,`../../s.html?p=${u}&a=${k}`,'zh-Hant','點這裡看照片')};
 const html=(t,s,img,to,lang,go)=>`<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:title" content="${E(t)}"><meta property="og:description" content="${E(s)}"><meta property="og:image" content="${E(img)}"><title>${E(t)}</title><script>location.replace('${to}')</script></head><body><a href="${E(to)}">${E(t)}，${go}</a></body></html>\n`;
 // 日文、英文預覽頁：h/業務代碼/ja 和 en。租金一律用中文頁的，大樓名稱和地址用該語言頁的
-const JN={橋本薰穗:'橋本薫穂'};
+// 對外稱呼：中文、日文、英文。要跟 s.html、index.html 的 ON 一樣
+const ON={橋本薰穗:['橋本小姐','橋本','Ms. Hashimoto']};
 export const page2=(l,u,k,n,en,d,x,img)=>{const g=(o,...a)=>(o.info.find(y=>a.includes(y[0]))||[])[1]||'',b0=g(d,'大樓名稱'),b=b0&&!GEN.test(b0)&&g(x,'ビル名','Building Name')||'',ti=x.title.replace(/-?\s*GH[A-Z]*\d+\s*$/i,''),r=(/^(\d+) ?房/.exec(g(d,'格局'))||[])[1],ad=g(x,'住所','Address'),m=Number(d.price).toLocaleString('en-US'),J=l==='ja';
- const t=J?`「${b||ti}」のご紹介`:`Recommended: ${b||ti}`,s=J?`GOOD HOUSE 担当 ${JN[n]||n}｜`+[`家賃 ${m}台湾元／月`,r&&r+'部屋',ad].filter(Boolean).join('・'):`Your GOOD HOUSE consultant ${en||n} | `+[`NT$${m}/month`,r&&r+(r==='1'?' bedroom':' bedrooms'),ad].filter(Boolean).join(' · ');
+ const t=J?`「${b||ti}」のご紹介`:`Recommended: ${b||ti}`,s=J?`GOOD HOUSE 担当 ${ON[n]?ON[n][1]:n}｜`+[`家賃 ${m}台湾元／月`,r&&r+'部屋',ad].filter(Boolean).join('・'):`Your GOOD HOUSE consultant ${ON[n]?ON[n][2]:en||n} | `+[`NT$${m}/month`,r&&r+(r==='1'?' bedroom':' bedrooms'),ad].filter(Boolean).join(' · ');
  return html(t,s,img,`../../../s.html?p=${u}&a=${k}&l=${l}`,l,J?'写真を見る':'see photos')};
 async function main(){
  const r=await(await get(API,{method:'POST',body:JSON.stringify({action:'shList',data:{}})})).json();if(!r.ok||!Array.isArray(r.list)||r.list.length<50||!Array.isArray(r.who)||!r.who.length)throw new Error('清單讀不到');
