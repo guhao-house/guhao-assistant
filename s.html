@@ -16,14 +16,14 @@ main,header>div,.bar>div{max-width:640px;margin:auto}main{padding-bottom:16px}
 </style></head><body><header><div><b>GOOD HOUSE</b><small>固豪不動產外商租賃</small></div></header><main id="m"><p class="in">讀取中…</p></main><div id="b"></div>
 <script>
 const WEB='https://goodhouse-rental.com',E=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),tel=t=>String(t||'').replace(/\D/g,'');
-function show(d,a){const $=i=>document.getElementById(i),ln=/^https?:\/\/(line\.me|lin\.ee|line\.naver\.jp)\//.test(a.line||'');document.title=d.title+'｜固豪不動產外商租賃';
+function show(d,a){const $=i=>document.getElementById(i),ln=/^https?:\/\/(line\.me|lin\.ee|line\.naver\.jp)\//.test(a.line||'');const gm=/-?\s*(GH[A-Z]*\d+)\s*$/i.exec(d.title);if(gm){d.title=d.title.slice(0,gm.index);d.gh=d.gh||gm[1]}document.title=d.title+'｜固豪不動產外商租賃';
 $('m').innerHTML=`<div class="gal" id="g" tabindex="0" aria-label="房屋照片">${d.pics.map((p,i)=>`<img src="${WEB+E(p)}" alt="照片 ${i+1}" ${i>1?'loading="lazy"':''}>`).join('')}</div><div class="cnt" id="c">1／${d.pics.length}，左右滑看照片</div>
 <div class="in"><h1>${E(d.title)}</h1><div class="pr">${Number(d.price).toLocaleString()} <small>元／月</small></div>
-<section class="card ag">${/^\/storage\/upload\/broker\/[\w\/.-]+$/.test(a.pic||'')?`<img src="${WEB+E(a.pic)}" alt="${E(a.name)}" onerror="this.remove()">`:''}<div><p class="mut">固豪外商租賃 專屬顧問</p><b>${E(a.name)}${a.en?' '+E(a.en):''}</b><p>手機 <a href="tel:${tel(a.tel)}">${E(a.tel)}</a></p>${a.lic?`<p class="mut">${/經紀人/.test(a.lic)?'':'不動產經紀營業員 '}${E(a.lic)}</p>`:''}</div></section>
+<section class="card ag">${/^\/storage\/upload\/broker\/[\w\/.-]+$/.test(a.pic||'')?`<img src="${WEB+E(a.pic)}" alt="${E(a.name)}" onerror="this.remove()">`:''}<div><p class="mut">固豪專屬顧問</p><b>${E(a.name)}${a.en?' '+E(a.en):''}</b><p>手機 <a href="tel:${tel(a.tel)}">${E(a.tel)}</a></p>${a.lic?`<p class="mut">${/經紀人/.test(a.lic)?'':'不動產經紀營業員 '}${E(a.lic)}</p>`:''}</div></section>
 <section class="card"><h2>物件資料</h2>${d.info.map(x=>`<div class="row"><span>${E(x[0])}</span><b>${E(x[1])}</b></div>`).join('')}</section>
 ${d.eq.length?`<section class="card"><h2>提供設備</h2><div class="eq">${d.eq.map(x=>`<span>${E(x)}</span>`).join('')}</div></section>`:''}
 ${d.desc?`<section class="card"><h2>房子介紹</h2><p class="de">${E(d.desc)}</p></section>`:''}
-<p class="mut">物件編號 ${E(d.gh)}。實際屋況、租金和設備以現場及契約為準。<br>經紀業：固豪不動產租賃有限公司<br>經紀人：謝新壽 (95)高市字第00087號</p></div>`;
+<p class="mut">${d.gh?`物件編號 ${E(d.gh)}。`:''}實際屋況、租金和設備以現場及契約為準。<br>經紀業：固豪不動產租賃有限公司<br>經紀人：謝新壽 (95)高市字第00087號</p></div>`;
 $('b').innerHTML=`<div class="bar"><div><a href="tel:${tel(a.tel)}" ${ln?'':'class="one"'}>打給${E(a.name)}</a>${ln?`<a href="${E(a.line)}">加 LINE 詢問</a>`:''}</div></div>`;
 const g=$('g');g.onscroll=()=>{$('c').textContent=`${Math.round(g.scrollLeft/g.clientWidth)+1}／${d.pics.length}，左右滑看照片`}}
 const API='https://script.google.com/macros/s/AKfycbwM0uge3Lla5j55zlI-HeeCGC7DKRu6CPO7jLcU7Maonno5lEahBE9ayooHBPnsH4v6hg/exec';
