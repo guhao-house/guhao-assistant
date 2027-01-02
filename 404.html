@@ -1,4 +1,4 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>固豪不動產外商租賃</title><script>
 // 新物件的預覽頁還沒產生時，先用共用頁打開
-const m=/^(.*)\/h\/([0-9a-f]{8})\/(\d{1,2}-\d{1,6})\.html$/.exec(location.pathname);if(m)location.replace(m[1]+'/s.html?p='+m[3]+'&a='+m[2]);
+const m=/^(.*)\/h\/([0-9a-f]{8})\/(?:(ja|en)\/)?(\d{1,2}-\d{1,6})\.html$/.exec(location.pathname);if(m)location.replace(m[1]+'/s.html?p='+m[4]+'&a='+m[2]+(m[3]?'&l='+m[3]:''));
 </script></head><body style="font:16px/1.6 sans-serif;padding:24px">找不到這個頁面。</body></html>
