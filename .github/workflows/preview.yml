@@ -1,0 +1,31 @@
+name: LINE 預覽頁
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0-14 * * *'   # 台灣早上 8 點到晚上 10 點，每小時一次
+  push:
+    branches: [main]
+    paths: ['tools/preview.mjs', '.github/workflows/preview.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: preview
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/preview.mjs
+      - name: 有變才存
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git add -A h
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm '更新 LINE 預覽頁'
+          git pull -q --rebase origin main && git push -q origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
