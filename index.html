@@ -2501,7 +2501,7 @@ let cgBGx=null,cgBGl=0,GFo=null;document.addEventListener('toggle',e=>{if(e.targ
  cgPre=()=>{const g=cgGFx,id=g.id,on=()=>cgGFx===g&&(S.v==='copy'||S.v==='csf')&&S.a===id,re=()=>{if(!on())return;cgFill(g.d);const f=document.activeElement;f&&f.closest&&f.closest('#app')&&/INPUT|TEXTAREA|SELECT/.test(f.tagName)?cgGupd():vstay()};
   if(!cgBGx&&!cgBGl){cgBGl=1;fetch('bldg.json?v='+BGV).then(x=>{if(!x.ok)throw 0;return x.json()}).then(j=>{cgBGx=j.b;re()}).catch(()=>{cgBGl=0})}
   if(!g.up||g.pv&&g.pv.wait&&Date.now()-g.ut>6e4){g.up=1;g.ut=Date.now();(UP?Promise.resolve():api('ups',{}).then(upt)).then(()=>{const o=(UP||[]).find(x=>x.pid===id&&x.st!=='刪除'&&!x.add);return o&&api('up1',{id:o.id})}).then(x=>{if(x&&x.up1&&x.up1.f){cgUtr(g,x.up1);cgUfx(g.d,x.up1.f);g.uid=x.up1.id;g.pv=x.up1.pv||null;g.ut=Date.now();re()}}).catch(()=>{})}};
-const BGV='20270102';
+const BGV='20270102b';
 let PV=null;const pvA=()=>{const g=cgGFx;return g&&g.pv?g.pv:null},
  pvOpen=()=>{const g=cgGFx,v=g.pv;if(!v||PV&&PV.id===g.id)return;const s=new Set;v.ph.forEach(h=>{(h.eq||[]).forEach(x=>s.add('eq|'+x));(h.hl||[]).forEach(x=>s.add('hl|'+x))});PV={id:g.id,s,big:'',src:{}};v.ph.forEach(h=>uget(g.uid,h.id,'').then(b=>{if(!PV||PV.id!==g.id)return;PV.src[h.id]=URL.createObjectURL(b);const m=document.querySelector(`img[data-pvi="${h.id}"]`);if(m)m.src=PV.src[h.id]}).catch(()=>{}))},
  pvCard=()=>{const v=pvA(),d=cgGFx.d;if(!v)return '';if(v.wait)return '<p class="note" style="margin:10px 0">上架照片還在看，看好會先幫你勾設備。每天 9 點到 22 點、每小時看一次。急的話可以先在下面自己勾。</p>';if(!v.ph.length)return '';if(d.pvs!==v.sig){d.pvs=v.sig;if(d.pvok){d.pvok=0;PV=null}}pvOpen();
